@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EASE - Compliance Advisors</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #10b981;
+            --dark: #0f172a;
+            --light: #f9fafb;
+            --gray: #64748b;
+            --light-blue: #e0f2fe;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+            background: var(--light);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        /* Header Styles */
+        header {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+        }
+        
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            transform: rotate(-10deg);
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .logo-text span {
+            color: var(--primary);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 30px;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            transition: color 0.3s;
+            position: relative;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary);
+            transition: width 0.3s;
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        .header-phone {
+            display: flex;
+            align-items: center;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .header-phone i {
+            margin-right: 8px;
+        }
+        
+        /* Hero Section */
+        .hero {
+            padding: 160px 0 100px;
+            background: linear-gradient(to right, #f0f9ff 0%, var(--light-blue) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-content {
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-text {
+            flex: 1;
+            padding-right: 40px;
+        }
+        
+        .hero-tagline {
+            color: var(--primary);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            line-height: 1.2;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--gray);
+            max-width: 600px;
+        }
+        
+        .cta-button {
+            background: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .cta-button:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+        }
+        
+        .hero-image {
+            flex: 1;
+            position: relative;
+        }
+        
+        .hero-img {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            animation: float 5s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Services Section */
+        .services {
+            background: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .flip-card {
+            background-color: transparent;
+            height: 300px;
+            perspective: 1000px;
+        }
+        
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+        
+        .flip-card:hover .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flip-card-front {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+        }
+        
+        .flip-card-back {
+            background: white;
+            color: var(--dark);
+            transform: rotateY(180deg);
+            text-align: left;
+        }
+        
+        .flip-card-icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .flip-card-front h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .flip-card-back h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .flip-card-back p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+        
+        .flip-card-back .cta-button {
+            padding: 10px 20px;
+            font-size: 0.9rem;
+        }
+        
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--light-blue);
+        }
+        
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+        }
+        
+        .testimonial-card {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+       .testimonial-card:before {
+    
+        content: "“";
+
+     position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 80px;
+            color: var(--primary);
+            opacity: 0.2;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 20px;
+            font-size: 20px;
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 25px;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            margin-right: 15px;
+        }
+        
+        .author-details h4 {
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+        
+        .author-details p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        /* Compliance Services Section */
+        .compliance-services {
+            background: white;
+        }
+        
+        .compliance-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .compliance-text {
+            flex: 1;
+        }
+        
+        .compliance-text h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .compliance-text p {
+            color: var(--gray);
+            margin-bottom: 30px;
+            line-height: 1.8;
+        }
+        
+        .compliance-features {
+            flex: 1;
+        }
+        
+        .feature-item {
+            margin-bottom: 30px;
+        }
+        
+        .feature-item h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .feature-item p {
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        /* FAQ Section */
+        .faq {
+            background: var(--light);
+        }
+        
+        .faq-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--dark);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s, padding 0.3s;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+        
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 0 20px 20px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            color: #cbd5e1;
+            padding: 80px 0 30px;
+        }
+        
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-info h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .footer-info p {
+            margin-bottom: 20px;
+            max-width: 300px;
+            line-height: 1.6;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.3s;
+        }
+        
+        .social-links a:hover {
+            background: var(--primary);
+        }
+        
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links ul li a {
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .fade-in {
+            animation: fadeIn 1s ease-out forwards;
+        }
+        
+        .delay-1 {
+            animation-delay: 0.2s;
+        }
+        
+        .delay-2 {
+            animation-delay: 0.4s;
+        }
+        
+        .delay-3 {
+            animation-delay: 0.6s;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .services-grid, .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .hero-content, .compliance-content {
+                flex-direction: column;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 40px;
+                text-align: center;
+            }
+            
+            .hero p, .compliance-text {
+                text-align: center;
+                margin: 0 auto 40px;
+            }
+            
+            .compliance-features {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .header-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin: 20px 0;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 10px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .compliance-text h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon">E</div>
+                    <div class="logo-text">EASE<span>ca</span></div>
+                </a>
+                <nav>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#compliance">Compliance</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </nav>
+                <div class="header-phone">
+                    <i class="fas fa-phone"></i>
+                    <span>1 (877) 780-EASE</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-in">
+                    <div class="hero-tagline">We Play Offense, Not Defense</div>
+                    <h1>Proactive Compliance for Your Success</h1>
+                    <p>Your trusted partner in mortgage compliance, ensuring you stay ahead of regulatory challenges so you can focus on growing your business.</p>
+                    <a href="#services" class="cta-button">Learn More</a>
+                </div>
+                <div class="hero-image fade-in delay-1">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=600&h=700&q=80" alt="Business Compliance" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Dedicated Services</h2>
+                <p>Explore our full suite of proactive compliance solutions, each designed to keep you a step ahead of regulatory challenges.</p>
+            </div>
+            <div class="services-grid">
+                <!-- Service 1 -->
+                <div class="flip-card fade-in">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h3>Foundational Compliance Assessment</h3>
+                            <p>Discover the strength of your compliance framework</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Compliance Assessment</h3>
+                            <p>Our comprehensive evaluation identifies gaps in your compliance framework and provides actionable recommendations to strengthen your operations.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 2 -->
+                <div class="flip-card fade-in delay-1">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-handshake"></i>
+                            </div>
+                            <h3>Compliance Partnership</h3>
+                            <p>Your dedicated compliance experts</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Compliance Partnership</h3>
+                            <p>Gain a dedicated team of compliance experts who work alongside you to navigate regulatory challenges and implement best practices.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 3 -->
+                <div class="flip-card fade-in delay-1">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <h3>General Compliance Support</h3>
+                            <p>Proactive, ongoing support</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Compliance Support</h3>
+                            <p>Our ongoing support services provide peace of mind with continuous monitoring, updates, and guidance on regulatory changes.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 4 -->
+                <div class="flip-card fade-in delay-2">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <h3>Governance & Leadership Reporting</h3>
+                            <p>Empowering leaders with insights</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Leadership Reporting</h3>
+                            <p>We provide clear, actionable compliance insights to empower your leadership team with the information needed for strategic decision-making.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 5 -->
+                <div class="flip-card fade-in delay-2">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3>Policy & Procedure Development</h3>
+                            <p>Tailored policies that safeguard</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Policy Development</h3>
+                            <p>We develop customized policies and procedures that align with your business objectives while ensuring regulatory compliance.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 6 -->
+                <div class="flip-card fade-in delay-3">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-sync-alt"></i>
+                            </div>
+                            <h3>Monitoring & Change Management</h3>
+                            <p>Stay ahead of industry changes</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Change Management</h3>
+                            <p>Our proactive monitoring system keeps you informed of regulatory changes and helps you adapt your processes efficiently.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 7 -->
+                <div class="flip-card fade-in delay-3">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3>Training & Development</h3>
+                            <p>Build a knowledgeable team</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Training Programs</h3>
+                            <p>We develop and deliver comprehensive training programs to build a knowledgeable, compliant team across your organization.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Service 8 -->
+                <div class="flip-card fade-in delay-3">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <div class="flip-card-icon">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <h3>Exam Preparation & Regulatory Support</h3>
+                            <p>Be prepared and confident</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h3>Exam Preparation</h3>
+                            <p>Our comprehensive support ensures you're fully prepared for regulatory exams, with documentation and processes that instill confidence.</p>
+                            <a href="#contact" class="cta-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Clients Say</h2>
+                <p>Hear from businesses that have transformed their compliance operations with Easeca</p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card fade-in">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">EASE Compliance Advisors has been a game-changer for our mortgage business. Their team provided thorough insights into our compliance gaps, which we were able to address before they became serious issues. Their expertise and professionalism are unmatched.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JD</div>
+                        <div class="author-details">
+                            <h4>John Doe</h4>
+                            <p>CFO, Mortgage Solutions Inc.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card fade-in delay-1">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">EASE Compliance Advisors helped us get our business in compliance faster than we expected. Their proactive approach was impressive, and we were always ready for the next regulatory examination. I highly recommend their services.</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">SM</div>
+                        <div class="author-details">
+                            <h4>Sarah Miller</h4>
+                            <p>Compliance Director, Home Lending Group</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Compliance Services Section -->
+    <section id="compliance" class="compliance-services">
+        <div class="container">
+            <div class="compliance-content">
+                <div class="compliance-text fade-in">
+                    <h2>Proactive Mortgage Compliance Services for Long-Term Success</h2>
+                    <p>Navigating the complex world of mortgage compliance can be daunting, but our expert team is here to simplify the process. We offer a comprehensive range of services, from company registration to loan file auditing, ensuring your business remains compliant at every step.</p>
+                    <a href="#contact" class="cta-button">Get Started</a>
+                </div>
+                <div class="compliance-features">
+                    <div class="feature-item fade-in delay-1">
+                        <h3>Customized Compliance Programs</h3>
+                        <p>Our compliance consulting services are tailored to meet the specific needs of your business. We develop programs that ensure you stay audit-ready, helping you avoid costly fines and disruptions.</p>
+                    </div>
+                    <div class="feature-item fade-in delay-2">
+                        <h3>Thorough Loan File Auditing</h3>
+                        <p>We conduct in-depth audits of your loan files to ensure full regulatory compliance. Our detailed reports offer actionable insights, helping you maintain the highest standards in the industry.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>We know compliance comes with a lot of questions, so we've answered some of the most common ones here.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item fade-in">
+                    <div class="faq-question">
+                        <span>What is included in the Foundational Compliance Assessment?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Our Foundational Compliance Assessment is a comprehensive evaluation of your current compliance framework. It includes a review of your policies and procedures, staff training programs, documentation practices, and regulatory adherence. We provide a detailed report with actionable recommendations to strengthen your compliance program.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-1">
+                    <div class="faq-question">
+                        <span>How does the Compliance Partnership work?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The Compliance Partnership is an ongoing relationship tailored to your needs. Based on your assessment results, we provide continuous support, guidance, and compliance expertise. You can opt for comprehensive service or targeted support as needed. This includes regular check-ins, updates on regulatory changes, and assistance with implementing new requirements.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-2">
+                    <div class="faq-question">
+                        <span>Can I choose specific services instead of a full package?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, absolutely. We understand that each business has unique needs. While we offer comprehensive compliance packages, you can also select individual services that address your specific requirements. Our team will work with you to create a customized solution that fits your budget and compliance goals.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-3">
+                    <div class="faq-question">
+                        <span>How often are compliance check-ins scheduled?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>The frequency of compliance check-ins depends on your chosen service level and specific needs. For most clients, we recommend monthly check-ins to stay ahead of regulatory changes. However, we can adjust this schedule based on your preferences, regulatory requirements, and the complexity of your operations.</p>
+                    </div>
+                </div>
+                <div class="faq-item fade-in delay-3">
+                    <div class="faq-question">
+                        <span>How does EASE handle state licensing and registration?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We manage the entire state licensing and registration process for your business. This includes preparing and submitting applications, responding to regulatory inquiries, maintaining renewal schedules, and ensuring all documentation is accurate and up-to-date. Our team stays current with each state's specific requirements to ensure a smooth and efficient process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h3>Easeca</h3>
+                    <p>Your trusted partner in mortgage compliance, ensuring you stay ahead of regulatory challenges.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <h4>Solutions</h4>
+                    <ul>
+                        <li><a href="#services">Compliance Assessment</a></li>
+                        <li><a href="#services">Policy Development</a></li>
+                        <li><a href="#services">Training Programs</a></li>
+                        <li><a href="#services">Exam Preparation</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Press</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#faq">Help Center</a></li>
+                        <li><a href="#contact">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2023 Easeca. All rights reserved. | 1 (877) 780-EASE</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Simple animation on scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const fadeElements = document.querySelectorAll('.fade-in');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = 1;
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            
+            fadeElements.forEach(element => {
+                element.style.opacity = 0;
+                element.style.transition = 'opacity 0.5s ease-in-out';
+                observer.observe(element);
+            });
+            
+            // FAQ accordion functionality
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', () => {
+                    // Close all other items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
